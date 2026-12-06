@@ -13,8 +13,24 @@
     gtag('js', new Date());
     gtag('config', 'G-RW5TW0XRLL');
   </script>
+  <script>
+    (() => {
+      const phoneOnly = window.matchMedia("(pointer: coarse)").matches
+        && Math.min(window.screen.width, window.screen.height) <= 520;
+      if (!phoneOnly) document.documentElement.classList.add("phone-only-required");
+    })();
+  </script>
+  </script>
 </head>
 <body>
+  <main id="phone-only-message" role="main" aria-labelledby="phone-only-title">
+    <div class="phone-only-card">
+      <p class="phone-only-brand">Green Neko</p>
+      <h1 id="phone-only-title">Neko Crossy is phone-only</h1>
+      <p>Open this page on a smartphone to play. The game is designed for touch controls.</p>
+    </div>
+  </main>
+
   <div id="game-container">
     <canvas id="game-canvas"></canvas>
 
@@ -176,6 +192,10 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js"></script>
+  <script type="module">
+    if (!document.documentElement.classList.contains("phone-only-required")) {
+      import("./src/main.js");
+    }
+  </script>
 </body>
 </html>
